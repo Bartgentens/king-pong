@@ -1,0 +1,17 @@
+{
+  "name": "king-pong",
+  "version": "1.0.0",
+  "description": "King Pong - Summer Ping Pong Tournament App",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "sql.js": "^1.11.0"
+  }
+}

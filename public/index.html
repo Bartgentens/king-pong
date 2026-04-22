@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KING PONG — Het Tournooi van de Zomer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Bungee&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- SCANLINES OVERLAY -->
+<div class="scanlines"></div>
+<div class="crt-flicker"></div>
+
+<!-- GIRDERS (Donkey Kong construction beams) -->
+<div class="girders-top"></div>
+
+<!-- HEADER -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="coin-slot">
+      <span class="blink">INSERT COIN</span>
+    </div>
+    <h1 class="title">
+      <span class="title-king">KING</span>
+      <span class="title-pong">PONG</span>
+    </h1>
+    <p class="subtitle">🦍 HET ZOMERTORNOOI 2026 🏓</p>
+    <p class="tagline">1 MEI — EERSTE WEEKEND SEPTEMBER</p>
+    <div id="status-banner" class="status-banner"></div>
+  </div>
+  <div class="barrel barrel-1">🛢️</div>
+  <div class="barrel barrel-2">🛢️</div>
+  <div class="barrel barrel-3">🛢️</div>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="main-nav">
+  <button class="nav-btn active" data-tab="overview">🏠 START</button>
+  <button class="nav-btn" data-tab="register">🎮 REGISTREER</button>
+  <button class="nav-btn" data-tab="players">👾 SPELERS</button>
+  <button class="nav-btn" data-tab="groups">🏆 GROEPEN</button>
+  <button class="nav-btn" data-tab="matches">⚔️ WEDSTRIJDEN</button>
+  <button class="nav-btn" data-tab="knockout">👑 KNOCKOUT</button>
+  <button class="nav-btn" data-tab="album">📸 FOTOALBUM</button>
+  <button class="nav-btn" data-tab="admin">🔑 BEHEER</button>
+</nav>
+
+<main class="main-content">
+
+  <!-- OVERVIEW TAB -->
+  <section id="tab-overview" class="tab active">
+    <div class="panel champion-panel" id="champion-panel" style="display:none;">
+      <div class="crown-animation">👑</div>
+      <h2 class="panel-title">KING PONG IS GEKROOND!</h2>
+      <div id="champion-display"></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">🎯 HET VERHAAL</h2>
+      <p class="story-text">
+        Diep in de jungle is een ping pong tafel neergezet.
+        <span class="highlight">16 uitdagers.</span> Eén zomer lang.
+        Barrels vliegen, ladders kraken, en wie overleeft de klim
+        naar de top wordt uitgeroepen tot <strong class="gold">KING PONG</strong>.
+      </p>
+      <p class="story-text">
+        Het toernooi begint op <strong>1 mei 2026</strong> met een groepsfase.
+        De top 2 van elke groep stoot door naar de knockout-rondes.
+        De grote finale vindt plaats het <strong>eerste weekend van september</strong>.
+      </p>
+    </div>
+
+    <div class="panel-grid">
+      <div class="mini-panel">
+        <div class="mini-label">SPELERS</div>
+        <div class="mini-value" id="stat-players">—</div>
+      </div>
+      <div class="mini-panel">
+        <div class="mini-label">STATUS</div>
+        <div class="mini-value" id="stat-status">—</div>
+      </div>
+      <div class="mini-panel">
+        <div class="mini-label">WEDSTRIJDEN</div>
+        <div class="mini-value" id="stat-matches">—</div>
+      </div>
+      <div class="mini-panel">
+        <div class="mini-label">GESPEELD</div>
+        <div class="mini-value" id="stat-played">—</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">📜 SPELREGELS</h2>
+      <ul class="rules-list">
+        <li>Een wedstrijd is een best-of waarbij de winnaar de hoogste score heeft (geen gelijkspel).</li>
+        <li>In de groepsfase: winst = 2 punten, verlies = 1 punt.</li>
+        <li>Gelijkstand in de groep wordt beslist op onderling punten­saldo, dan op gewonnen punten.</li>
+        <li>De top 2 van elke groep plaatst zich voor de knockout.</li>
+        <li>In de knockout speelt de beheerder de resultaten in — dan stoot de winnaar automatisch door.</li>
+        <li>Wie de finale wint wordt <strong class="gold">KING PONG</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REGISTER TAB -->
+  <section id="tab-register" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">🎮 REGISTREER JE VOOR HET TOERNOOI</h2>
+      <p class="subtle">Kies een naam, een karakter, en geef je emailadres door voor updates in de app.</p>
+
+      <form id="register-form" class="reg-form">
+        <label class="form-label">
+          <span>JOUW NAAM</span>
+          <input type="text" id="reg-name" maxlength="30" required placeholder="bv. Mario">
+        </label>
+
+        <label class="form-label">
+          <span>EMAILADRES</span>
+          <input type="email" id="reg-email" required placeholder="jij@example.com">
+        </label>
+
+        <div class="form-label">
+          <span>KIES JE KARAKTER</span>
+          <div id="character-grid" class="character-grid"></div>
+        </div>
+
+        <button type="submit" class="arcade-btn">🕹️ START GAME</button>
+        <div id="reg-feedback" class="feedback"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PLAYERS TAB -->
+  <section id="tab-players" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">👾 HIGH SCORE: DE UITDAGERS</h2>
+      <div id="players-list" class="players-list"></div>
+    </div>
+  </section>
+
+  <!-- GROUPS TAB -->
+  <section id="tab-groups" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">🏆 GROEPSFASE — DE STAND</h2>
+      <div id="groups-container"></div>
+    </div>
+  </section>
+
+  <!-- MATCHES TAB -->
+  <section id="tab-matches" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">⚔️ ALLE WEDSTRIJDEN</h2>
+      <div id="matches-container"></div>
+    </div>
+  </section>
+
+  <!-- KNOCKOUT TAB -->
+  <section id="tab-knockout" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">👑 KNOCKOUT FASE</h2>
+      <div id="knockout-container"></div>
+    </div>
+  </section>
+
+  <!-- ALBUM TAB -->
+  <section id="tab-album" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">📸 FOTOALBUM — DE ZOMERHERINNERING</h2>
+      <p class="subtle">Alle foto's uit het toernooi, nieuwste eerst. Klik op een foto om te vergroten.</p>
+      <div id="album-container" class="album-grid"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN TAB -->
+  <section id="tab-admin" class="tab">
+    <div class="panel">
+      <h2 class="panel-title">🔑 BEHEERDERSPANEEL</h2>
+      <div id="admin-login">
+        <p class="subtle">Voer het admin-wachtwoord in om het toernooi te beheren.</p>
+        <form id="admin-login-form" class="reg-form">
+          <label class="form-label">
+            <span>ADMIN WACHTWOORD</span>
+            <input type="password" id="admin-pw" required>
+          </label>
+          <button type="submit" class="arcade-btn">🔓 LOG IN</button>
+          <div id="admin-feedback" class="feedback"></div>
+        </form>
+      </div>
+
+      <div id="admin-panel" style="display:none;">
+        <div class="admin-actions">
+          <button id="admin-gen-schedule" class="arcade-btn">🎲 GENEREER SPEELSCHEMA</button>
+          <button id="admin-gen-knockout" class="arcade-btn">🪜 START KNOCKOUT</button>
+          <button id="admin-refresh" class="arcade-btn ghost">🔄 REFRESH</button>
+          <button id="admin-reset" class="arcade-btn danger">💣 RESET ALLES</button>
+          <button id="admin-logout" class="arcade-btn ghost">LOG UIT</button>
+        </div>
+
+        <h3 class="section-head">📥 WEDSTRIJDRESULTAAT INVOEREN</h3>
+        <div id="admin-matches" class="admin-matches"></div>
+
+        <h3 class="section-head">📧 EMAIL-LIJST (voor latere mailings)</h3>
+        <div id="admin-emails" class="admin-emails"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>🏓 <strong>KING PONG</strong> · Zomer 2026 · Made with coconuts 🥥 and bananas 🍌</p>
+</footer>
+
+<!-- MATCH DETAILS MODAL (photos + comments) -->
+<div id="match-modal" class="modal" style="display:none;">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box">
+    <button class="modal-close" aria-label="Sluiten">✕</button>
+    <div id="modal-header" class="modal-header"></div>
+
+    <div class="modal-section">
+      <h3 class="section-head">📸 FOTO'S</h3>
+      <div id="modal-photos" class="photo-strip"></div>
+      <form id="photo-form" class="upload-form">
+        <label class="form-label">
+          <span>JOUW NAAM</span>
+          <input type="text" id="photo-uploader" maxlength="40" required placeholder="bv. Mario">
+        </label>
+        <label class="form-label">
+          <span>FOTO (JPG/PNG/WEBP, max 3MB)</span>
+          <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+        </label>
+        <label class="form-label">
+          <span>ONDERSCHRIFT (optioneel)</span>
+          <input type="text" id="photo-caption" maxlength="500" placeholder="bv. Dave smashes de winst binnen">
+        </label>
+        <button type="submit" class="arcade-btn">📤 UPLOAD FOTO</button>
+        <div id="photo-feedback" class="feedback"></div>
+      </form>
+    </div>
+
+    <div class="modal-section">
+      <h3 class="section-head">💬 COMMENTAREN</h3>
+      <div id="modal-comments" class="comment-list"></div>
+      <form id="comment-form" class="upload-form">
+        <label class="form-label">
+          <span>JOUW NAAM</span>
+          <input type="text" id="comment-author" maxlength="40" required placeholder="bv. Luigi">
+        </label>
+        <label class="form-label">
+          <span>COMMENTAAR</span>
+          <textarea id="comment-body" maxlength="1000" rows="3" required placeholder="Wat een match..."></textarea>
+        </label>
+        <button type="submit" class="arcade-btn">💬 POST COMMENTAAR</button>
+        <div id="comment-feedback" class="feedback"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO LIGHTBOX -->
+<div id="lightbox" class="lightbox" style="display:none;">
+  <div class="lightbox-backdrop"></div>
+  <img id="lightbox-img" alt="">
+  <div id="lightbox-caption" class="lightbox-caption"></div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
